@@ -10,6 +10,7 @@ using System.ComponentModel.Composition;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -55,6 +56,7 @@ namespace ColorPicker.ViewModels
             _userSettings = userSettings;
             SetupAllColorRepresentations();
             SetupAvailableColorRepresentations();
+            ClearColorsCommand = new RelayCommand(ClearAllColors);
         }
 
         public event EventHandler OpenColorPickerRequested;
@@ -64,6 +66,8 @@ namespace ColorPicker.ViewModels
         public ICommand OpenColorPickerCommand { get; }
 
         public ICommand OpenSettingsCommand { get; }
+
+        public ICommand ClearColorsCommand { get; }
 
         public ICommand RemoveColorsCommand { get; }
 
@@ -349,6 +353,17 @@ namespace ColorPicker.ViewModels
             foreach (var colorFormat in _userSettings.VisibleColorFormats)
             {
                 ColorRepresentations.Add(new ColorFormatModel() { FormatName = colorFormat.Key.ToUpperInvariant(), Convert = null, FormatString = colorFormat.Value });
+            }
+        }
+
+        private void ClearAllColors()
+        {
+            var result = MessageBox.Show("Are you sure you want to clear all colors?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (result == MessageBoxResult.Yes)
+            {
+                ColorsHistory.Clear();
+                SelectedColorIndex = -1;
+                SessionEventHelper.Event.EditorHistoryColorRemoved = true;
             }
         }
     }
