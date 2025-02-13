@@ -79,6 +79,15 @@ namespace ColorPicker.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Clear All Colors.
+        /// </summary>
+        public static string Clear_all_colors {
+            get {
+                return ResourceManager.GetString("Clear_all_colors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Color code.
         /// </summary>
         public static string Color_Code {
@@ -259,7 +268,7 @@ namespace ColorPicker.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Open settings.
+        ///   Looks up a localized string similar to SETTINGS.
         /// </summary>
         public static string Open_settings {
             get {
@@ -709,7 +718,7 @@ namespace ColorPicker.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to White.
+        ///   Looks up a localized string similar to Not White.
         /// </summary>
         public static string TEXT_COLOR_WHITE {
             get {
