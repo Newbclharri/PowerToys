@@ -9,6 +9,7 @@ using System.Windows.Media;
 
 using ColorPicker.Helpers;
 using ColorPicker.ViewModels;
+using static Common.UI.SettingsDeepLink;
 
 namespace ColorPicker.Views
 {

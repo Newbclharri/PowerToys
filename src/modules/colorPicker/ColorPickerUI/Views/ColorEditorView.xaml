@@ -188,10 +188,10 @@
                 AutomationProperties.Name="{x:Static p:Resources.Open_settings}"
                 Background="Transparent"
                 BorderBrush="Transparent"
-                Command="{Binding ClearAllColorsFromHistory}"
+                Command="{Binding OpenSettingsCommand}"
                 Style="{StaticResource SubtleButtonStyle}"
                 TabIndex="2"
-                ToolTipService.ToolTip="{x:Static p:Resources.Clear_all_colors}" Margin="0,0,0,12">
+                ToolTipService.ToolTip="{x:Static p:Resources.Open_settings}" Margin="0,0,0,12">
                 <Button.Content>
                     <ui:SymbolIcon FontSize="18" Symbol="Settings20" />
                 </Button.Content>
@@ -204,13 +204,14 @@
                     Padding="0"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top"
-                    AutomationProperties.Name="New Button"
+                    AutomationProperties.Name="{x:Static p:Resources.Clear_all_colors}"
                     Background="Transparent"
                     BorderBrush="Transparent"
-                    Command="{Binding MyNewCommand}"
+                    Command="{Binding ClearAllColorsFromHistory}"
                     Style="{StaticResource SubtleButtonStyle}"
                     TabIndex="3"
-                    ToolTipService.ToolTip="This is a new button" Margin="0,4,46,0">
+                    ToolTipService.ToolTip="{x:Static p:Resources.Clear_all_colors}" 
+                    Margin="0,0,0,12">
                 <Button.Content>
                     <ui:SymbolIcon FontSize="18" Symbol="Delete24" />
                 </Button.Content>

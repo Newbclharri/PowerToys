@@ -10,6 +10,7 @@ using System.ComponentModel.Composition;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -122,9 +123,18 @@ namespace ColorPicker.ViewModels
 
         public void DeleteAllColorsFromHistory()
         {
-            ColorsHistory.Clear();
-            SelectedColorIndex = -1;
-            SessionEventHelper.Event.EditorHistoryColorRemoved = true;
+            // Show confirmation dialog
+            if (ColorsHistory.Count > 0)
+            {
+                var result = MessageBox.Show("Are you sure you want to delete all colors from history?", "Confirm Deletion", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                ColorsHistory.Clear();
+                SelectedColorIndex = -1;
+                SessionEventHelper.Event.EditorHistoryColorRemoved = true;
+            }
+            else
+            {
+                MessageBox.Show("There are no colors in the history to delete.", "No Colors", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
 
         public void Initialize()
