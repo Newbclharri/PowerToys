@@ -20,6 +20,7 @@ using ColorPicker.Settings;
 using ColorPicker.ViewModelContracts;
 using Microsoft.PowerToys.Settings.UI.Library.Enumerations;
 using Microsoft.Win32;
+using Windows.ApplicationModel.VoiceCommands;
 
 namespace ColorPicker.ViewModels
 {
@@ -41,6 +42,7 @@ namespace ColorPicker.ViewModels
             RemoveColorsCommand = new RelayCommand(DeleteSelectedColors);
             ExportColorsGroupedByColorCommand = new RelayCommand(ExportSelectedColorsByColor);
             ExportColorsGroupedByFormatCommand = new RelayCommand(ExportSelectedColorsByFormat);
+
             SelectedColorChangedCommand = new RelayCommand((newColor) =>
             {
                 if (ColorsHistory.Contains((Color)newColor))
@@ -51,6 +53,10 @@ namespace ColorPicker.ViewModels
                 ColorsHistory.Insert(0, (Color)newColor);
                 SelectedColorIndex = 0;
             });
+
+            // Initialize the ClearAllColorsFromHistory command
+            ClearAllColorsFromHistory = new RelayCommand(DeleteAllColorsFromHistory);
+
             ColorsHistory.CollectionChanged += ColorsHistory_CollectionChanged;
             _userSettings = userSettings;
             SetupAllColorRepresentations();
@@ -66,6 +72,8 @@ namespace ColorPicker.ViewModels
         public ICommand OpenSettingsCommand { get; }
 
         public ICommand RemoveColorsCommand { get; }
+
+        public ICommand ClearAllColorsFromHistory { get; }
 
         public ICommand ExportColorsGroupedByColorCommand { get; }
 
@@ -110,6 +118,13 @@ namespace ColorPicker.ViewModels
 
                 OnPropertyChanged();
             }
+        }
+
+        public void DeleteAllColorsFromHistory()
+        {
+            ColorsHistory.Clear();
+            SelectedColorIndex = -1;
+            SessionEventHelper.Event.EditorHistoryColorRemoved = true;
         }
 
         public void Initialize()

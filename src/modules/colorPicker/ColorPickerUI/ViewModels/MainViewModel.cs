@@ -4,6 +4,7 @@
 
 using System;
 using System.ComponentModel.Composition;
+using System.Diagnostics;
 using System.Threading;
 using System.Windows;
 using System.Windows.Media;
@@ -179,6 +180,7 @@ namespace ColorPicker.ViewModels
             var color = GetColorString();
 
             var oldIndex = _userSettings.ColorHistory.IndexOf(color);
+            Debug.WriteLine("Debug oldIndex: " + oldIndex);
             if (oldIndex != -1)
             {
                 _userSettings.ColorHistory.Move(oldIndex, 0);

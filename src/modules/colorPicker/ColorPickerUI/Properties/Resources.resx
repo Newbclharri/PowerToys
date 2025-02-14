@@ -408,4 +408,8 @@
     <value>Color Picker</value>
     <comment>Do not translate product name</comment>
   </data>
+  <data name="Clear_all_colors" xml:space="preserve">
+    <value>Clear all colors from history</value>
+    <comment>Tool tip that appears when hovering over trash can icon</comment>
+  </data>
 </root>

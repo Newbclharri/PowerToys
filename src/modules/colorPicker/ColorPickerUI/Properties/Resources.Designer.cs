@@ -79,6 +79,15 @@ namespace ColorPicker.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Clear all colors from history.
+        /// </summary>
+        public static string Clear_all_colors {
+            get {
+                return ResourceManager.GetString("Clear_all_colors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Color code.
         /// </summary>
         public static string Color_Code {
