@@ -17,11 +17,15 @@ namespace ColorPicker.ViewModelContracts
 
         event EventHandler OpenSettingsRequested;
 
+        event EventHandler ClearAllColorsRequested;
+
         ICommand OpenColorPickerCommand { get; }
 
         ICommand OpenSettingsCommand { get; }
 
         ICommand RemoveColorsCommand { get; }
+
+        ICommand ClearColorsCommand { get; }
 
         ICommand ExportColorsGroupedByColorCommand { get; }
 

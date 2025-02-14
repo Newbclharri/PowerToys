@@ -38,6 +38,7 @@ namespace ColorPicker.ViewModels
         {
             OpenColorPickerCommand = new RelayCommand(() => OpenColorPickerRequested?.Invoke(this, EventArgs.Empty));
             OpenSettingsCommand = new RelayCommand(() => OpenSettingsRequested?.Invoke(this, EventArgs.Empty));
+            ClearColorsCommand = new RelayCommand(() => ClearAllColorsRequested?.Invoke(this, EventArgs.Empty));
 
             RemoveColorsCommand = new RelayCommand(DeleteSelectedColors);
             ExportColorsGroupedByColorCommand = new RelayCommand(ExportSelectedColorsByColor);
@@ -56,12 +57,15 @@ namespace ColorPicker.ViewModels
             _userSettings = userSettings;
             SetupAllColorRepresentations();
             SetupAvailableColorRepresentations();
-            ClearColorsCommand = new RelayCommand(ClearAllColors);
+
+            // ClearColorsCommand = new RelayCommand(ClearAllColors);
         }
 
         public event EventHandler OpenColorPickerRequested;
 
         public event EventHandler OpenSettingsRequested;
+
+        public event EventHandler ClearAllColorsRequested;
 
         public ICommand OpenColorPickerCommand { get; }
 
@@ -358,13 +362,14 @@ namespace ColorPicker.ViewModels
 
         private void ClearAllColors()
         {
-            var result = MessageBox.Show("Are you sure you want to clear all colors?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Warning);
-            if (result == MessageBoxResult.Yes)
-            {
-                ColorsHistory.Clear();
-                SelectedColorIndex = -1;
-                SessionEventHelper.Event.EditorHistoryColorRemoved = true;
-            }
+            ClearAllColorsRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+        public void ConfirmClearAllColors()
+        {
+            ColorsHistory.Clear();
+            SelectedColorIndex = -1;
+            SessionEventHelper.Event.EditorHistoryColorRemoved = true;
         }
     }
 }
