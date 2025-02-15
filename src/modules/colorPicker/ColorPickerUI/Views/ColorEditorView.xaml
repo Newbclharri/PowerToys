@@ -207,7 +207,7 @@
                     AutomationProperties.Name="{x:Static p:Resources.Clear_all_colors}"
                     Background="Transparent"
                     BorderBrush="Transparent"
-                    Command="{Binding ClearAllColorsFromHistory}"
+                    Command="{Binding ClearColorsCommand}"
                     Style="{StaticResource SubtleButtonStyle}"
                     TabIndex="3"
                     ToolTipService.ToolTip="{x:Static p:Resources.Clear_all_colors}" 

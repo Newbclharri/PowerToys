@@ -10,9 +10,10 @@ using System.Windows.Interop;
 
 using ColorPicker.Settings;
 using ColorPicker.ViewModelContracts;
+using ColorPicker.ViewModels;
 using Common.UI;
 using Microsoft.PowerToys.Settings.UI.Library.Enumerations;
-
+using Windows.ApplicationModel.VoiceCommands;
 using static ColorPicker.Helpers.NativeMethodsHelper;
 
 namespace ColorPicker.Helpers
@@ -38,6 +39,7 @@ namespace ColorPicker.Helpers
             Application.Current.MainWindow.Closed += MainWindow_Closed;
             _colorEditorViewModel = colorEditorViewModel;
             _userSettings = userSettings;
+            _colorEditorViewModel.ClearAllColorsRequested += ColorEditorViewModel_ClearAllColorsRequested;
         }
 
         public event EventHandler AppShown;
@@ -216,6 +218,23 @@ namespace ColorPicker.Helpers
             }
 
             _colorEditorWindow.Hide();
+        }
+
+        private void ColorEditorViewModel_ClearAllColorsRequested(object sender, EventArgs e)
+        {
+            var colorsHistory = ((ColorEditorViewModel)sender).ColorsHistory;
+            if (colorsHistory.Count == 0)
+            {
+                MessageBox.Show("No colors to clear.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            else
+            {
+                var result = MessageBox.Show("Are you sure you want to clear all colors?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (result == MessageBoxResult.Yes)
+                {
+                    ((ColorEditorViewModel)sender).ConfirmClearAllColors();
+                }
+            }
         }
 
         private void ColorEditorViewModel_OpenSettingsRequested(object sender, EventArgs e)
